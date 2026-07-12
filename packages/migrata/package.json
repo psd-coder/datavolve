@@ -20,6 +20,8 @@
     }
   },
   "scripts": {
+    "prepack": "cp ../../README.md ../../LICENSE.md .",
+    "postpack": "rm -f packages/migrata/README.md packages/migrata/LICENSE.md",
     "dev": "tsdown --watch",
     "build": "tsdown",
     "build:size": "tsdown --minify --out-dir .size-check --no-dts",
