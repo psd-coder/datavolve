@@ -1,0 +1,59 @@
+{
+  "name": "migrata",
+  "version": "0.0.0",
+  "description": "",
+  "license": "MIT",
+  "author": "Pavel Grinchenko <psdcoder@gmail.com>",
+  "repository": "psd-coder/migrata",
+  "files": [
+    "dist/*",
+    "package.json",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "build:size": "tsdown --minify --out-dir .size-check --no-dts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "pnpm run /^typecheck:/",
+    "typecheck:src": "tsc -p tsconfig.json --noEmit",
+    "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
+    "lint": "pnpm run /^lint:/",
+    "lint:oxlint": "oxlint .",
+    "lint:types": "pnpm run typecheck",
+    "lint:size": "pnpm run build:size && size-limit",
+    "format": "pnpm run /^format:/",
+    "format:oxlint": "oxlint --fix --fix-suggestions .",
+    "format:oxfmt": "oxfmt src/",
+    "format:check": "oxfmt --check src/"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.2",
+    "@size-limit/esbuild": "^12.1.0",
+    "@size-limit/file": "^12.0.1",
+    "@vitest/coverage-v8": "4.1.10",
+    "oxfmt": "^0.58.0",
+    "oxlint": "^1.56.0",
+    "publint": "^0.3.18",
+    "size-limit": "^12.0.1",
+    "tsdown": "0.22.5",
+    "typescript": "^7.0.2",
+    "vitest": "4.1.10"
+  },
+  "size-limit": [
+    {
+      "path": ".size-check/index.mjs",
+      "limit": "35B"
+    }
+  ]
+}

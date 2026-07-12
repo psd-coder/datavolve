@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "scripts": {
+    "core": "pnpm --filter migrata",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "format": "pnpm -r run format",
+    "test": "pnpm -r run test",
+    "prepare": "simple-git-hooks",
+    "bump": "./scripts/bump.sh"
+  },
+  "devDependencies": {
+    "nano-staged": "^1.0.2",
+    "oxfmt": "^0.58.0",
+    "oxlint": "^1.56.0",
+    "simple-git-hooks": "^2.13.1"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "./node_modules/.bin/nano-staged",
+    "pre-push": "pnpm typecheck"
+  },
+  "nano-staged": {
+    "*.{js,cjs,mjs,jsx,ts,mts,tsx}": [
+      "oxlint --fix --fix-suggestions",
+      "oxfmt"
+    ]
+  },
+  "packageManager": "pnpm@11.9.0"
+}

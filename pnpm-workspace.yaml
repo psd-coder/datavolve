@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+allowBuilds:
+  esbuild: true
+  simple-git-hooks: true
+
+overrides:
+  "@babel/helper-validator-identifier": "8.0.2"
+  vite: "7.3.1"
