@@ -2,6 +2,7 @@
   "private": true,
   "scripts": {
     "core": "pnpm --filter datavolve",
+    "astro": "pnpm --filter datavolve-docs",
     "typecheck": "pnpm -r run typecheck",
     "lint": "pnpm -r run lint",
     "format": "pnpm -r run format",

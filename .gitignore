@@ -11,6 +11,9 @@ node_modules
 dist
 *.local
 
+# Astro
+.astro
+
 # Editor directories and files
 .idea
 .DS_Store

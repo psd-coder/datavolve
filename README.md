@@ -10,10 +10,10 @@ Tiny, type-safe evolutions for versioned data. Storage-agnostic, dependency-free
 
 ## Features
 
-- ✅ Full type inference through the evolution chain — no intermediate annotations
-- ✅ Forward-only, pure `(prev) => next` transforms — no reverse evolutions, no side effects
-- ✅ Total `run` — returns a discriminated result, never throws
-- ✅ Storage-agnostic — the version comes in as an argument; `datavolve` never reads or writes it
+- ✅ Full type inference through the evolution chain - no intermediate annotations
+- ✅ Forward-only, pure `(prev) => next` transforms - no reverse evolutions, no side effects
+- ✅ Total `run` - returns a discriminated result, never throws
+- ✅ Storage-agnostic - the version comes in as an argument; `datavolve` never reads or writes it
 - ✅ Zero dependencies, tiny (258 B), ESM-only
 
 ## Installation
@@ -46,7 +46,7 @@ It is useful wherever the shape of persisted client data evolves over time:
 
 ### Step 1: Declare your evolutions
 
-You add evolutions in order, starting at version `1`. Each one takes the previous version's value and returns the next. The input to the **first** evolution is `unknown` on purpose — it is genuinely untrusted data, and narrowing it is the evolution's job.
+You add evolutions in order, starting at version `1`. Each one takes the previous version's value and returns the next. The input to the **first** evolution is `unknown` on purpose - it is genuinely untrusted data, and narrowing it is the evolution's job.
 
 ```typescript
 import { datavolve } from "datavolve";
@@ -119,7 +119,7 @@ datavolve().add(1, (legacy) => {
 });
 ```
 
-A raw `as` would skip the check and let malformed legacy data through untyped — exactly what you don't want at this boundary.
+A raw `as` would skip the check and let malformed legacy data through untyped - exactly what you don't want at this boundary.
 
 ## API
 
@@ -131,15 +131,15 @@ Creates an empty, immutable datavolve instance.
 
 Appends an evolution and returns a **new** datavolve instance whose output type is inferred from `evolve`'s return value.
 
-- `version` — a positive integer, sequential from `1`. Adding a non-sequential version throws immediately (a build-time programmer error), which also protects you from silently misaligning stored data if an evolution is deleted.
-- `evolve` — `(prev) => next`. `prev` is `unknown` for version `1`, and the previous evolution's output type thereafter.
+- `version` - a positive integer, sequential from `1`. Adding a non-sequential version throws immediately (a build-time programmer error), which also protects you from silently misaligning stored data if an evolution is deleted.
+- `evolve` - `(prev) => next`. `prev` is `unknown` for version `1`, and the previous evolution's output type thereafter.
 
 ### `.run(data, fromVersion)`
 
-Runs the applicable evolutions. **Total** — it never throws; an evolution that itself throws is caught and reported. Returns an `EvolveResult`.
+Runs the applicable evolutions. **Total** - it never throws; an evolution that itself throws is caught and reported. Returns an `EvolveResult`.
 
-- `data: unknown` — the stored value.
-- `fromVersion: number` — the version `data` is currently at. Required.
+- `data: unknown` - the stored value.
+- `fromVersion: number` - the version `data` is currently at. Required.
 
 ### `.latestVersion`
 
@@ -175,16 +175,16 @@ type Datavolve<T>; // the datavolve instance, generic over its latest output typ
 | `0 ≤ fromVersion < latestVersion` | success, evolutions `(fromVersion, latestVersion]` applied in order |
 | `> latestVersion`                 | failure `ahead`                                                     |
 | `< 0` or non-integer              | failure `malformed`                                                 |
-| an evolution throws                | failure `failed` (with `cause`)                                     |
+| an evolution throws               | failure `failed` (with `cause`)                                     |
 
 ## Validation
 
-`datavolve` does **no** validation of its own — the inferred output type of `run` is a _claim_ each evolution makes, not a runtime guarantee that untrusted stored data matches. Make it a guarantee by driving each evolution with a schema. Define one schema per version (each reusing the previous where it can), and let every evolution validate the shape it receives and transform it to the next with [Valibot](https://valibot.dev)'s `transform` pipeline:
+`datavolve` does **no** validation of its own - the inferred output type of `run` is a _claim_ each evolution makes, not a runtime guarantee that untrusted stored data matches. Make it a guarantee by driving each evolution with a schema. Define one schema per version (each reusing the previous where it can), and let every evolution validate the shape it receives and transform it to the next with [Valibot](https://valibot.dev)'s `transform` pipeline:
 
 ```typescript
 import * as v from "valibot";
 
-// One schema per version — each reuses the previous one's entries where it can.
+// One schema per version - each reuses the previous one's entries where it can.
 const settingsV1 = v.object({
   theme: v.picklist(["light", "dark"]),
 });
@@ -242,13 +242,13 @@ if (result.success) {
 }
 ```
 
-Every evolution parses its input, so a value is validated at whatever version it enters the chain — corrupt or unexpected data surfaces as a `failed` result (`v.parse` throws, and `run` turns any thrown error into `failed`). You handle it through the same branch you already handle, with no extra `try`/`catch`.
+Every evolution parses its input, so a value is validated at whatever version it enters the chain - corrupt or unexpected data surfaces as a `failed` result (`v.parse` throws, and `run` turns any thrown error into `failed`). You handle it through the same branch you already handle, with no extra `try`/`catch`.
 
 The only value not re-checked is one already at `latestVersion`: it skips the chain and is returned unchanged (the no-op fast path). That is the shape your app just wrote, so it is trusted.
 
 ## Persisting to localStorage
 
-`datavolve` never touches storage — you own the `{ version, value }` envelope and decide where it lives. A typical `localStorage` read evolves the stored value up to the latest shape and re-stores it, so the next read is a no-op; a fresh write stamps the current `latestVersion`:
+`datavolve` never touches storage - you own the `{ version, value }` envelope and decide where it lives. A typical `localStorage` read evolves the stored value up to the latest shape and re-stores it, so the next read is a no-op; a fresh write stamps the current `latestVersion`:
 
 ```typescript
 const KEY = "settings";
@@ -281,7 +281,7 @@ function save(value: Settings): void {
 ## Design Notes
 
 - **Forward-only.** This evolves persisted client state; you never roll a user's storage back, so there are no down evolutions.
-- **Synchronous.** Persisted-state evolutions are pure shape transforms. Keeping `run` sync means it fits synchronous read paths. Need async evolutions? [Open an issue](https://github.com/psd-coder/datavolve/issues) — an async variant is ready to build if there is demand.
+- **Synchronous.** Persisted-state evolutions are pure shape transforms. Keeping `run` sync means it fits synchronous read paths. Need async evolutions? [Open an issue](https://github.com/psd-coder/datavolve/issues) - an async variant is ready to build if there is demand.
 - **Result over throw.** A newer-than-expected stored value is expected control flow, not an exception. Returning a discriminated result makes handling every reason compiler-enforced.
 
 ## License
