@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if [ $# -lt 1 ]; then
   echo "Usage: $0 <patch|minor|major>"
@@ -6,12 +7,16 @@ if [ $# -lt 1 ]; then
 fi
 
 VERSION_TYPE=$1
+PKG_DIR="packages/datavolve"
 
-npm --no-git-tag-version version $VERSION_TYPE --prefix packages/datavolve
+# --filter datavolve: root package.json is private/versionless; the published package lives here.
+# --no-git-tag-version: the commit and tag are created manually below.
+# --no-git-checks: pnpm otherwise aborts on a dirty tree, but this script deliberately commits package.json only.
+pnpm --filter datavolve version "$VERSION_TYPE" --no-git-tag-version --no-git-checks
 
-NEW_VERSION=$(node -p "require('./packages/datavolve/package.json').version")
+NEW_VERSION=$(node -p "require('./$PKG_DIR/package.json').version")
 
-git add packages/datavolve/package.json
+git add "$PKG_DIR/package.json"
 git commit -m "Bump version to: $NEW_VERSION"
 git tag -a "$NEW_VERSION" -m "Release $NEW_VERSION"
 
