@@ -15,6 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: ./.github/actions/prepare-runner
-      - run: pnpm --filter migrata run build
-      - run: pnpm --filter migrata exec publint
-      - run: pnpm --filter migrata exec attw --pack --profile esm-only
+      - run: pnpm --filter datavolve run build
+      - run: pnpm --filter datavolve exec publint
+      - run: pnpm --filter datavolve exec attw --pack --profile esm-only

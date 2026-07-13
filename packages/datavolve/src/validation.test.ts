@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import { describe, expect, it } from "vitest";
 
-import { migrata } from "./index.ts";
+import { datavolve } from "./index.ts";
 
 const settingsV1 = v.object({
   theme: v.picklist(["light", "dark"]),
@@ -47,7 +47,7 @@ const toV5 = v.pipe(
   })),
 );
 
-const settings = migrata()
+const settings = datavolve()
   .add(1, (raw) => v.parse(settingsV1, raw))
   .add(2, (prev) => v.parse(toV2, prev))
   .add(3, (prev) => v.parse(toV3, prev))
@@ -55,7 +55,7 @@ const settings = migrata()
   .add(5, (prev) => v.parse(toV5, prev));
 
 describe("Validation example (schema-per-version with valibot)", () => {
-  it("migrates unversioned legacy data through the whole chain to the latest shape", () => {
+  it("evolves unversioned legacy data through the whole chain to the latest shape", () => {
     const result = settings.run({ theme: "dark" }, 0);
 
     expect(result).toEqual({
@@ -81,7 +81,7 @@ describe("Validation example (schema-per-version with valibot)", () => {
     if (result.success) expect(result.value).not.toHaveProperty("sidebar");
   });
 
-  it("runs only the remaining migrations from an intermediate version", () => {
+  it("runs only the remaining evolutions from an intermediate version", () => {
     const result = settings.run({ theme: "dark", fontScale: 3 }, 2);
 
     expect(result).toEqual({
@@ -101,8 +101,8 @@ describe("Validation example (schema-per-version with valibot)", () => {
     }
   });
 
-  it("catches corrupt intermediate data at the migration it enters", () => {
-    // fontScale is a string; settingsV3 rejects it as the v3 value enters migration 4
+  it("catches corrupt intermediate data at the evolution it enters", () => {
+    // fontScale is a string; settingsV3 rejects it as the v3 value enters evolution 4
     const result = settings.run({ theme: "dark", fontScale: "big", sidebar: true }, 3);
 
     expect(result.success).toBe(false);

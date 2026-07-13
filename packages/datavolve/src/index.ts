@@ -1,34 +1,34 @@
-export type MigrationError =
+export type EvolveError =
   | { code: "ahead"; fromVersion: number; latestVersion: number }
   | { code: "malformed"; fromVersion: number }
   | { code: "failed"; failedVersion: number; cause: unknown };
 
-export type MigrateResult<T> =
+export type EvolveResult<T> =
   | { success: true; value: T; version: number }
-  | { success: false; error: MigrationError };
+  | { success: false; error: EvolveError };
 
-export type Migrata<Out> = {
+export type Datavolve<Out> = {
   readonly latestVersion: number;
-  add<NewOut>(version: number, migrate: (prev: Out) => NewOut): Migrata<NewOut>;
-  run(data: unknown, fromVersion: number): MigrateResult<Out>;
+  add<NewOut>(version: number, evolve: (prev: Out) => NewOut): Datavolve<NewOut>;
+  run(data: unknown, fromVersion: number): EvolveResult<Out>;
 };
 
-type Migration = (prev: unknown) => unknown;
+type Evolve = (prev: unknown) => unknown;
 
-function create<Out>(migrations: readonly Migration[]): Migrata<Out> {
-  const latestVersion = migrations.length;
+function create<Out>(evolutions: readonly Evolve[]): Datavolve<Out> {
+  const latestVersion = evolutions.length;
 
   return {
     latestVersion,
 
-    add(version, migrate) {
+    add(version, evolve) {
       const expected = latestVersion + 1;
 
       if (!Number.isInteger(version) || version !== expected) {
-        throw new Error(`migrata: expected ${expected}, got ${version}`);
+        throw new Error(`datavolve: expected ${expected}, got ${version}`);
       }
 
-      return create([...migrations, migrate as Migration]);
+      return create([...evolutions, evolve as Evolve]);
     },
 
     run(data, fromVersion) {
@@ -47,7 +47,7 @@ function create<Out>(migrations: readonly Migration[]): Migrata<Out> {
 
       for (let index = fromVersion; index < latestVersion; index++) {
         try {
-          value = migrations[index]!(value);
+          value = evolutions[index]!(value);
         } catch (cause) {
           return {
             success: false,
@@ -61,6 +61,6 @@ function create<Out>(migrations: readonly Migration[]): Migrata<Out> {
   };
 }
 
-export function migrata(): Migrata<unknown> {
+export function datavolve(): Datavolve<unknown> {
   return create<unknown>([]);
 }

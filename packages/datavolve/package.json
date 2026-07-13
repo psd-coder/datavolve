@@ -1,10 +1,10 @@
 {
-  "name": "migrata",
-  "version": "0.0.0",
+  "name": "datavolve",
+  "version": "0.9.0",
   "description": "",
   "license": "MIT",
   "author": "Pavel Grinchenko <psdcoder@gmail.com>",
-  "repository": "psd-coder/migrata",
+  "repository": "psd-coder/datavolve",
   "files": [
     "dist/*",
     "package.json",
@@ -21,7 +21,7 @@
   },
   "scripts": {
     "prepack": "cp ../../README.md ../../LICENSE.md .",
-    "postpack": "rm -f packages/migrata/README.md packages/migrata/LICENSE.md",
+    "postpack": "rm -f packages/datavolve/README.md packages/datavolve/LICENSE.md",
     "dev": "tsdown --watch",
     "build": "tsdown",
     "build:size": "tsdown --minify --out-dir .size-check --no-dts",

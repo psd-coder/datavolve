@@ -31,5 +31,5 @@ dist
 coverage
 
 # Root docs copied into the package at pack/publish time (prepack)
-/packages/migrata/README.md
-/packages/migrata/LICENSE.md
+/packages/datavolve/README.md
+/packages/datavolve/LICENSE.md

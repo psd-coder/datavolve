@@ -7,11 +7,11 @@ fi
 
 VERSION_TYPE=$1
 
-npm --no-git-tag-version version $VERSION_TYPE --prefix packages/migrata
+npm --no-git-tag-version version $VERSION_TYPE --prefix packages/datavolve
 
-NEW_VERSION=$(node -p "require('./packages/migrata/package.json').version")
+NEW_VERSION=$(node -p "require('./packages/datavolve/package.json').version")
 
-git add packages/migrata/package.json
+git add packages/datavolve/package.json
 git commit -m "Bump version to: $NEW_VERSION"
 git tag -a "$NEW_VERSION" -m "Release $NEW_VERSION"
 
