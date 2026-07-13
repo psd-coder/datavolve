@@ -1,6 +1,6 @@
 {
   "name": "datavolve",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Tiny, type-safe evolutions for versioned data. Storage-agnostic, dependency-free, synchronous.",
   "license": "MIT",
   "author": "Pavel Grinchenko <psdcoder@gmail.com>",
