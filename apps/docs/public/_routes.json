@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/_astro/*",
+    "/*.html",
+    "/*.md",
+    "/*.txt",
+    "/*.xml",
+    "/*.json",
+    "/*.png"
+  ]
+}
