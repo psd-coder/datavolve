@@ -31,8 +31,8 @@ importers:
         specifier: ^6.0.8
         version: 6.4.8(@types/node@24.13.3)(lightningcss@1.32.0)(rollup@4.62.2)
       astro-pigment:
-        specifier: ^0.17.0
-        version: 0.17.0(astro@6.4.8(@types/node@24.13.3)(lightningcss@1.32.0)(rollup@4.62.2))(nanostores@1.4.0)(nanotags@0.14.0(nanostores@1.4.0))(postcss@8.5.17)(sharp@0.34.5)(typescript@5.9.3)
+        specifier: ^0.18.0
+        version: 0.18.0(astro@6.4.8(@types/node@24.13.3)(lightningcss@1.32.0)(rollup@4.62.2))(nanostores@1.4.0)(nanotags@0.14.0(nanostores@1.4.0))(postcss@8.5.17)(sharp@0.34.5)(typescript@5.9.3)
       nanostores:
         specifier: ^1.2.0
         version: 1.4.0
@@ -2114,14 +2114,20 @@ packages:
     resolution: {integrity: sha512-LElXdjswlqjWrPpJFg1Fx4wpkOCxj1TDHlSV4PlaRxHGWko024xICaa97ZkMfs6DRKlCguiAI+rbXv5GWwXIkg==}
     hasBin: true
 
-  astro-pigment@0.17.0:
-    resolution: {integrity: sha512-FQ927zR/7NvS+tUDciObOMCpHF4PqFVj2WYOKPI2PzNOvMGtFjld5KAFp8jCBzwcH+O3/oepJ5BwNPLbido11A==}
+  astro-pigment@0.18.0:
+    resolution: {integrity: sha512-2FYY2k9FWAc6lp9SG5neZx4qUBEeZLmju2/IfZRMg6Pa2OR/pehP/JgPbMgTlkxOu2rNzNe1UVCNUYrCbr6DwA==}
     peerDependencies:
+      '@netlify/edge-functions': ^3.0.0
+      '@vercel/functions': ^3.0.0
       astro: ^6.0.0
       nanostores: ^1.0.0
       nanotags: ^0.14.0
       sharp: ^0.34.0
     peerDependenciesMeta:
+      '@netlify/edge-functions':
+        optional: true
+      '@vercel/functions':
+        optional: true
       sharp:
         optional: true
 
@@ -5664,7 +5670,7 @@ snapshots:
 
   astring@1.9.0: {}
 
-  astro-pigment@0.17.0(astro@6.4.8(@types/node@24.13.3)(lightningcss@1.32.0)(rollup@4.62.2))(nanostores@1.4.0)(nanotags@0.14.0(nanostores@1.4.0))(postcss@8.5.17)(sharp@0.34.5)(typescript@5.9.3):
+  astro-pigment@0.18.0(astro@6.4.8(@types/node@24.13.3)(lightningcss@1.32.0)(rollup@4.62.2))(nanostores@1.4.0)(nanotags@0.14.0(nanostores@1.4.0))(postcss@8.5.17)(sharp@0.34.5)(typescript@5.9.3):
     dependencies:
       '@astrojs/mdx': 5.0.6(astro@6.4.8(@types/node@24.13.3)(lightningcss@1.32.0)(rollup@4.62.2))
       '@astrojs/sitemap': 3.7.3
