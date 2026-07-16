@@ -9,7 +9,7 @@ export default defineConfig({
       project: {
         name: "datavolve",
         description:
-          "Tiny, type-safe evolutions for versioned data. Storage-agnostic, dependency-free, synchronous.",
+          "Tiny, type-safe evolutions for versioned data. Storage-agnostic, dependency-free.",
         license: {
           name: "MIT",
           url: "https://github.com/psd-coder/datavolve/blob/main/LICENSE.md",
