@@ -2,13 +2,14 @@
   "private": true,
   "scripts": {
     "core": "pnpm --filter datavolve",
-    "astro": "pnpm --filter datavolve-docs",
     "typecheck": "pnpm -r run typecheck",
     "lint": "pnpm -r run lint",
     "format": "pnpm -r run format",
     "test": "pnpm -r run test",
     "prepare": "simple-git-hooks",
-    "bump": "./scripts/bump.sh"
+    "bump": "./scripts/bump.sh",
+    "docs:dev": "pnpm --filter datavolve-docs dev",
+    "docs:build": "pnpm --filter datavolve-docs build"
   },
   "devDependencies": {
     "nano-staged": "^1.0.2",
