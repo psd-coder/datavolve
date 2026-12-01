@@ -24,7 +24,16 @@ export default defineConfig({
           { href: "/api", label: "API" },
         ],
       },
-      theme: { hue: 319, saturation: 66 },
+      logo: "./src/assets/logo.svg",
+      meta: {
+        icon: "./src/assets/favicon.svg",
+        og: {
+          image: {
+            logo: "./src/assets/og-logo.svg",
+          },
+        },
+      },
+      theme: { hue: 43, saturation: 50 },
     }),
   ],
 });
