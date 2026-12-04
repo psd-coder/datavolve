@@ -1,9 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import docsTheme from "astro-pigment";
+import umami from "@yeskunall/astro-umami";
+
+const DOMAIN = "datavolve.psdcoder.dev";
 
 export default defineConfig({
-  site: "https://datavolve.psdcoder.dev",
+  site: `https://${DOMAIN}`,
   integrations: [
     docsTheme({
       project: {
@@ -34,6 +37,12 @@ export default defineConfig({
         },
       },
       theme: { hue: 43, saturation: 50 },
+    }),
+    umami({
+      id: "4b40ddaf-189f-4dbf-8869-00419d6f8e3e",
+      endpointUrl: "https://t.psdcoder.dev",
+      trackerScriptName: "p.js",
+      domains: [DOMAIN],
     }),
   ],
 });
